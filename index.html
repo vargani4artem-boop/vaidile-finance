@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vaidilė · Financial Clarity & Consulting</title>
+<meta name="description" content="Practical financial organization, cashflow trackers, self-paced text course, and 1-on-1 financial consulting by Vaidilė." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#102a30;
+  --muted:#47646b;
+  --accent:#0f6b5b;
+  --accent-hover:#0a5346;
+  --sky:#e4f3f9;
+  --sky-ink:#1c5677;
+  --line:#d8e6e8;
+  --paper:#ffffff;
+  --bg:#f5f9fa;
+  --radius:24px;
+  --shadow:0 8px 26px rgba(16,42,48,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(27px,4.6vw,50px);font-weight:750}
+h2{font-size:clamp(21px,2.4vw,26px);font-weight:750}
+h3{font-size:17.5px;font-weight:750}
+p,small{color:var(--muted)}
+small{font-size:13px}
+a{color:inherit;text-decoration:none}
+
+.shell{width:min(100% - 32px, 1100px);margin:auto}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,249,250,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}
+.brand strong{display:block;font-size:15.8px;font-weight:800;line-height:1.15}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:12px}
+.nav-links{display:none;gap:18px;font-size:13.8px;font-weight:700;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:#eaf1f3}
+.lang button{background:transparent;min-height:34px;padding:0 10px;font-size:12px;font-weight:750;border-radius:9px;color:var(--muted)}
+.lang .on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(16,42,48,.08)}
+
+main{padding:22px 0 64px}
+.stack{display:grid;gap:24px}
+.sub-stack{display:grid;gap:14px}
+
+.hero{
+  position:relative;overflow:hidden;padding:28px 22px;border-radius:28px;
+  background:linear-gradient(120deg,#e7f7f2 0%,#ddf1fa 68%,#cae7f2 100%);
+  border:1px solid #cce3e8;
+}
+.hero.with-art{padding-top:144px}
+.hero h1{max-width:670px;margin:12px 0 12px}
+.hero p{max-width:560px;font-size:15.2px;color:#31535b}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-actions .primary{width:auto;min-width:220px}
+
+.emblem{
+  width:144px;aspect-ratio:1;position:absolute;right:24px;top:-16px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#ffffff,#bde5e4);
+  box-shadow:0 10px 26px rgba(15,107,91,.16),inset 0 0 0 7px rgba(255,255,255,.78);
+  display:grid;place-items:center;
+}
+.emblem-ring{
+  width:88px;height:88px;border-radius:50%;border:2px dashed rgba(15,107,91,.35);
+  display:grid;place-items:center;font-size:32px;font-weight:800;color:var(--accent);
+}
+
+.tag{display:inline-flex;align-items:center;gap:6px;width:fit-content;border-radius:999px;background:#e4f5ef;color:var(--accent);padding:5px 12px;font-size:12px;font-weight:750}
+.tag.sky{background:var(--sky);color:var(--sky-ink)}
+.hero .tag{background:rgba(255,255,255,.86)}
+
+.grid{display:grid;gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
+.card>*+*{margin-top:12px}
+.card.soft-mint{background:linear-gradient(140deg,#f2fbf8,#ffffff);border-color:#c6e4dc}
+
+.primary,.secondary{border-radius:14px;min-height:48px;padding:11px 18px;font-weight:700;transition:all .16s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.primary{background:var(--accent);color:#fff;width:100%}
+.primary:hover{background:var(--accent-hover)}
+.secondary{background:#eff6f6;border:1px solid var(--line);color:var(--ink)}
+.secondary:hover{background:#e3f0f0}
+
+/* Guides accordion */
+.article{border:1px solid var(--line);background:#fff;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.article summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:750;font-size:15.5px}
+.article summary::-webkit-details-marker{display:none}
+.article .plus{width:28px;height:28px;border-radius:9px;background:#e5f4ef;color:var(--accent);display:grid;place-items:center;flex:none;font-size:16px;font-weight:800}
+.article[open] .plus{background:var(--accent);color:#fff}
+.article-body{margin-top:12px;padding-top:12px;border-top:1px solid #ebf3f3;font-size:14.2px;color:var(--muted);display:grid;gap:8px}
+
+/* Calculator */
+.calc-res{padding:14px 16px;border-radius:16px;background:#e5f6ef;border:1px solid #c1e6d8;color:#144c3f;font-size:14.2px}
+.calc-res strong{font-size:20px;color:var(--accent)}
+
+/* Packages */
+.pkg{background:#fff;border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.pkg.feat{background:linear-gradient(145deg,#f1fbf8,#ffffff);border-color:#74b9a6}
+.pkg-price{font-size:19px;font-weight:800;color:var(--accent)}
+.pkg p{font-size:13.8px;flex:1}
+
+/* Contact */
+.chan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.chan-grid{grid-template-columns:1fr}}
+.chan{border-radius:13px;padding:10px 12px;background:#f2f8f8;border:1px solid var(--line);font-size:13px;font-weight:700;text-align:center}
+.chan.on{background:#dff4ed;border-color:#5ba590;color:#0c4a3e}
+
+.form{display:grid;gap:11px}
+label.field{display:grid;gap:5px;font-weight:700;font-size:13.5px;color:var(--ink)}
+input.inp,textarea.inp{width:100%;border:1px solid #bbd0d4;border-radius:12px;background:#fff;padding:10px 13px;min-height:46px}
+textarea.inp{min-height:84px;resize:vertical}
+.form-two{display:grid;gap:10px}
+
+.disclaimer{font-size:12.4px;color:var(--muted);padding:12px 14px;background:#eef5f6;border-radius:14px;border:1px solid var(--line)}
+.foot{padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot a{color:var(--accent);font-weight:700}
+
+@media(min-width:760px){
+  .nav-links{display:flex}
+  main{padding-top:32px}
+  .hero{padding:40px 42px}
+  .hero.with-art{padding:46px 290px 46px 42px}
+  .emblem{width:204px;right:48px;top:50%;translate:0 -50%}
+  .emblem-ring{width:124px;height:124px;font-size:44px}
+  .columns{grid-template-columns:1fr 1fr;align-items:start}
+  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-two{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1040px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell topbar">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true">V</span>
+      <span>
+        <strong id="bTitle">Vaidilė · Financial Clarity</strong>
+        <small id="bSub">Cashflow Organization · Course · 1-on-1</small>
+      </span>
+    </a>
+    <div class="top-right">
+      <div class="nav-links" id="navLinks"></div>
+      <div class="lang" id="langToggle" aria-label="Language"></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="app"></main>
+
+<script>
+const PORTAL_BASE = 'https://vargani4artem-boop.github.io/vaidile-portal/';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DATA = {
+  en: {
+    bTitle: 'Vaidilė · Financial Clarity',
+    bSub: 'Cashflow Organization · Course · 1-on-1',
+    nav: [['#guides', 'Guides & Tool'], ['#programs', 'Programs'], ['#contact', 'Contact Vaidilė']],
+    chip: 'Personal & Business Cashflow Consulting · Florida / Online',
+    h1: 'Bring calm, clear order to your money — step by step',
+    sub: 'Practical financial guides, simple trackers, a self-paced written course (zero long videos), and direct 1-on-1 guidance from Vaidilė so you finally feel in full control of every dollar.',
+    cta1: 'Calculate Hidden Leaks',
+    cta2: 'Contact Vaidilė Directly',
+    gH: '1. Practical Guides & Free Leak Check',
+    gSub: 'Plain-language education to help you see where money goes before changing a single thing.',
+    articles: [
+      { tag: 'Quick start · 2 min', t: 'Where $200–$400 silently leaks every single month', p1: 'Most people assume they simply need higher income. Yet logging every small purchase for just 72 hours (daily coffee, unused subscriptions, impulse buys) almost always uncovers $150–$400/month slipping out unnoticed.', p2: 'The first win isn’t harsh budgeting — it’s clean visibility. The moment you see the real numbers, calm control comes back.' },
+      { tag: 'Cashflow structure · 3 min', t: 'The 3-Bucket Rule: why earning more rarely removes stress', p1: 'When all money sits in one account, even strong earners feel anxious — it’s unclear what is safe to spend versus already committed.', p2: 'Separating inflows into Essentials, Safety Cushion, and Growth removes money guesswork within 30 days.' },
+      { tag: 'Support · 2 min', t: 'What to do when opening bank statements feels stressful', p1: 'Avoiding statements is the most common reaction to financial clutter. In the dark, stress feels five times heavier than reality.', p2: 'Start with 15 calm minutes and plain facts — or hop on a judgment-free 15-minute intro call with me and we will map it out together.' }
+    ],
+    cTag: 'Free Interactive Check',
+    cH: 'How much silently leaks out in a year?',
+    cSub: 'Slide the numbers to estimate what can go straight into your safety cushion.',
+    c1: 'Coffee, snacks & quick buys ($/week)',
+    c2: 'Rarely used subscriptions & apps ($/month)',
+    cRes: (m, y) => `That adds up to <strong>$${m.toLocaleString('en-US')}/month</strong> or <strong>$${y.toLocaleString('en-US')}/year</strong> — ready to fund your cushion.`,
+    cBtn: 'Get Free 30-Day Tracker in Client Portal →',
+    pH: '2. Programs & Self-Paced Help',
+    pSub: 'Start small with templates or a written course — or work directly with Vaidilė 1-on-1.',
+    pkgs: [
+      { tag: 'Starter', title: 'Trackers & Templates', price: '$29–$79', desc: 'Clean plug-and-play expense, income, and safety-cushion trackers you can start using today.', btn: 'Start with trackers' },
+      { tag: 'Self-paced · No video', title: 'Written Text Course', price: '$290', desc: 'Step-by-step text lessons with short written check-ins and worksheets — learn quietly at your own pace.', btn: 'Enroll in text course' },
+      { tag: 'Most popular', title: '1-on-1 Financial Consulting', price: '$2,000–$3,000', desc: '4–6 weeks working directly with Vaidilė: full cashflow audit, leak elimination, cushion & steady growth. Special pilot terms available.', btn: 'Book free intro call', feat: true },
+      { tag: 'Business / VIP', title: 'Owner Cashflow + Life Support', price: 'From $4,500', desc: 'Clean separation of business & personal money plus calm weekly numbers. Optional support for personal/relationship balance.', btn: 'Discuss VIP package' }
+    ],
+    dTag: 'Direct Access · Vaidilė',
+    dH: '3. Agree & Enter Your Client Portal — or Contact Me Directly',
+    dSub: 'Pick how you’d like to start. As soon as you submit, your personal portal opens with your 30-Day Expense Tracker, Lesson 1, and a direct message line to Vaidilė.',
+    chans: ['Free 15-min Intro Call', 'Message on WhatsApp', 'Reply by Email'],
+    nameLbl: 'Your name',
+    contLbl: 'Email, WhatsApp, or Phone',
+    contPh: 'name@example.com or +1 ...',
+    msgLbl: 'What would you like help with? (optional)',
+    msgPh: 'Example: organize monthly cashflow, try the text course, or book an intro call...',
+    goBtn: 'Agree & Open My Client Portal →',
+    disc: 'Educational financial organization and personal/business cashflow planning. Does not constitute licensed investment, legal, or tax advice.',
+    footLeft: '© Vaidilė · Financial Clarity & Consulting',
+    footRight: 'Already a client? Enter Client Portal →'
+  },
+
+  ru: {
+    bTitle: 'Вайдиле · Финансовый порядок',
+    bSub: 'Денежные потоки · Курс · Личная работа',
+    nav: [['#guides', 'Статьи и расчёт'], ['#programs', 'Программы'], ['#contact', 'Связаться']],
+    chip: 'Финансовое планирование и обучение · США / Онлайн',
+    h1: 'Наведите спокойный порядок в деньгах — шаг за шагом',
+    sub: 'Полезные материалы, понятные трекеры, заочный текстовый курс (без длинных видео) и возможность напрямую связаться с Вайдиле для личного разбора вашей ситуации.',
+    cta1: 'Посчитать скрытые утечки',
+    cta2: 'Связаться с Вайдиле напрямую',
+    gH: '1. Полезные статьи и бесплатный расчёт',
+    gSub: 'Простым языком — чтобы увидеть реальную картину денег ещё до начала работы.',
+    articles: [
+      { tag: 'Быстрый старт · 2 мин', t: 'Куда незаметно уходят $200–$400 каждый месяц', p1: 'Большинство людей уверены, что нужно просто больше зарабатывать. Но стоит 72 часа записать мелкие траты (кофе, забытые подписки, импульсы) — почти всегда находится $150–$400/мес скрытых утечек.', p2: 'Первая победа — не жёсткая экономия, а полная видимость каждой цифры. Как только картина ясна, возвращается спокойный контроль.' },
+      { tag: 'Система потоков · 3 мин', t: 'Правило 3 корзин: почему рост дохода не убирает тревогу', p1: 'Когда все деньги лежат в одном «общем котле», даже хороший доход вызывает напряжение — непонятно, что свободно, а что уже занято обязательствами.', p2: 'Разделение поступлений на Обязательства, Подушку безопасности и Рост снимает тревогу уже в первые 30 дней.' },
+      { tag: 'Поддержка · 2 мин', t: 'Что делать, если страшно открыть банковскую выписку', p1: 'Откладывать проверку счетов — самая частая реакция на финансовый хаос. В темноте стресс кажется в пять раз тяжелее реальности.', p2: 'Выделите 15 спокойных минут на факты без самокритики — или запишитесь на бесплатный 15-минутный звонок со мной, и мы спокойно разберём всё вместе.' }
+    ],
+    cTag: 'Бесплатный мини-расчёт',
+    cH: 'Сколько денег «утекает» за год?',
+    cSub: 'Подвигайте бегунки — сразу увидите, сколько можно вернуть в финансовую подушку.',
+    c1: 'Кофе, перекусы и спонтанные покупки ($/неделя)',
+    c2: 'Редко используемые подписки и сервисы ($/месяц)',
+    cRes: (m, y) => `Это <strong>$${m.toLocaleString('ru-RU')}/мес</strong> или <strong>$${y.toLocaleString('ru-RU')} за год</strong> — готовая основа вашей подушки.`,
+    cBtn: 'Забрать «Трекер на 30 дней» в личном кабинете →',
+    pH: '2. Программы помощи и обучения',
+    pSub: 'Начните самостоятельно с трекеров и текстового курса — или идите в личную работу с Вайдиле.',
+    pkgs: [
+      { tag: 'Старт', title: 'Трекеры и шаблоны', price: '$29–$79', desc: 'Готовые трекеры расходов, доходов и планировщик финансовой подушки для самостоятельного старта.', btn: 'Начать с трекеров' },
+      { tag: 'Заочно · Без видео', title: 'Текстовый курс', price: '$290', desc: 'Пошаговый заочный курс в текстовом формате с проверкой каждого задания и рабочими таблицами.', btn: 'Выбрать текстовый курс' },
+      { tag: 'Популярно', title: 'Личное сопровождение', price: '$2 000–$3 000', desc: '4–6 недель напрямую с Вайдиле: ревизия потоков, стоп-утечки, подушка и спокойный контроль. Спецусловия для первых клиентов.', btn: 'Записаться на встречу', feat: true },
+      { tag: 'Бизнес / VIP', title: 'Финансы владельца + личное', price: 'От $4 500', desc: 'Разделение личных и бизнес-денег, понятные еженедельные цифры. При необходимости — доп. помощь по личным ситуациям.', btn: 'Обсудить VIP-формат' }
+    ],
+    dTag: 'Прямая связь · Вайдиле',
+    dH: '3. Перейти в клиентский портал или связаться напрямую',
+    dSub: 'Выберите удобный формат: сразу после отправки откроется ваш личный кабинет с трекером расходов, Уроком 1 текстового курса и прямой связью с Вайдиле.',
+    chans: ['Бесплатная 15-мин встреча', 'Написать в WhatsApp', 'Ответить по Email'],
+    nameLbl: 'Ваше имя',
+    contLbl: 'Email, WhatsApp или телефон',
+    contPh: 'name@example.com или +1 ...',
+    msgLbl: 'С чем вам помочь? (необязательно)',
+    msgPh: 'Например: навести порядок в расходах, пройти текстовый курс или обсудить личную работу...',
+    goBtn: 'Согласен — открыть клиентский портал →',
+    disc: 'Образовательные материалы и планирование личных/бизнес денежных потоков. Не является лицензируемой налоговой, юридической или инвестиционной рекомендацией.',
+    footLeft: '© Вайдиле · Финансовое планирование и обучение',
+    footRight: 'Уже клиент? Войти в клиентский портал →'
+  }
+};
+
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+const state = {
+  lang: urlLang === 'ru' ? 'ru' : 'en', // Defaults cleanly to EN for US market!
+  coffee: 45,
+  subs: 65,
+  chan: 0,
+  pickedPlan: ''
+};
+const L = () => DATA[state.lang];
+
+function render() {
+  const d = L();
+  document.documentElement.lang = state.lang;
+  $('bTitle').textContent = d.bTitle;
+  $('bSub').textContent = d.bSub;
+  $('navLinks').innerHTML = d.nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+  $('langToggle').innerHTML = ['en', 'ru'].map(c => `<button class="${state.lang === c ? 'on' : ''}" data-act="lang:${c}">${c.toUpperCase()}</button>`).join('');
+
+  const m = Math.round(state.coffee * 4.3 + state.subs);
+  const y = m * 12;
+
+  $('app').innerHTML = `
+    <div class="stack" id="top">
+      <section class="hero with-art">
+        <div class="emblem" aria-hidden="true"><div class="emblem-ring">$</div></div>
+        <span class="tag">${d.chip}</span>
+        <h1>${d.h1}</h1>
+        <p>${d.sub}</p>
+        <div class="hero-actions">
+          <a class="primary" href="#guides">${d.cta1}</a>
+          <a class="secondary" href="#contact">${d.cta2}</a>
+        </div>
+      </section>
+
+      <section class="sub-stack" id="guides">
+        <div>
+          <h2>${d.gH}</h2>
+          <p style="margin-top:4px">${d.gSub}</p>
+        </div>
+        <div class="grid columns">
+          <div class="sub-stack">
+            ${d.articles.map((a, i) => `
+              <details class="article" ${i === 0 ? 'open' : ''}>
+                <summary>
+                  <span><span class="tag sky" style="margin-bottom:6px;display:inline-flex">${a.tag}</span><br>${a.t}</span>
+                  <span class="plus">+</span>
+                </summary>
+                <div class="article-body"><p>${a.p1}</p><p>${a.p2}</p></div>
+              </details>`).join('')}
+          </div>
+
+          <section class="card soft-mint">
+            <span class="tag">${d.cTag}</span>
+            <h3>${d.cH}</h3>
+            <p>${d.cSub}</p>
+            <label class="field">${d.c1}: <strong id="c1Val">$${state.coffee}</strong>
+              <input type="range" id="rng1" min="0" max="150" step="5" value="${state.coffee}">
+            </label>
+            <label class="field">${d.c2}: <strong id="c2Val">$${state.subs}</strong>
+              <input type="range" id="rng2" min="0" max="250" step="5" value="${state.subs}">
+            </label>
+            <div class="calc-res" id="calcOut">${d.cRes(m, y)}</div>
+            <a class="primary" href="#contact" data-act="pickPlan:30-Day Expense Tracker">${d.cBtn}</a>
+          </section>
+        </div>
+      </section>
+
+      <section class="sub-stack" id="programs">
+        <div>
+          <h2>${d.pH}</h2>
+          <p style="margin-top:4px">${d.pSub}</p>
+        </div>
+        <div class="grid four">
+          ${d.pkgs.map(p => `
+            <div class="pkg ${p.feat ? 'feat' : ''}">
+              <span class="tag ${p.feat ? '' : 'sky'}">${p.tag}</span>
+              <h3>${p.title}</h3>
+              <div class="pkg-price">${p.price}</div>
+              <p>${p.desc}</p>
+              <a class="${p.feat ? 'primary' : 'secondary'}" href="#contact" data-act="pickPlan:${esc(p.title)}">${p.btn}</a>
+            </div>`).join('')}
+        </div>
+      </section>
+
+      <section class="card" id="contact">
+        <span class="tag">${d.dTag}</span>
+        <h2>${d.dH}</h2>
+        <p>${d.dSub}</p>
+        <div class="chan-grid">
+          ${d.chans.map((c, i) => `<button type="button" class="chan ${state.chan === i ? 'on' : ''}" data-act="chan:${i}">${c}</button>`).join('')}
+        </div>
+        <form class="form" id="goPortalForm">
+          <div class="form-two">
+            <label class="field">${d.nameLbl}<input class="inp" name="name" required maxlength="80"></label>
+            <label class="field">${d.contLbl}<input class="inp" name="contact" required maxlength="120" placeholder="${d.contPh}"></label>
+          </div>
+          <label class="field">${d.msgLbl}
+            <textarea class="inp" name="msg" placeholder="${d.msgPh}">${esc(state.pickedPlan ? (state.lang === 'en' ? `Interested in: ${state.pickedPlan}` : `Интересует формат: ${state.pickedPlan}`) : '')}</textarea>
+          </label>
+          <button type="submit" class="primary">${d.goBtn}</button>
+        </form>
+      </section>
+
+      <div class="disclaimer">${d.disc}</div>
+
+      <footer class="foot">
+        <span>${d.footLeft}</span>
+        <a href="${PORTAL_BASE}?lang=${state.lang}">${d.footRight}</a>
+      </footer>
+    </div>`;
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]');
+  if (!b) return;
+  const parts = b.dataset.act.split(':');
+  const act = parts[0], arg = parts.slice(1).join(':');
+  if (act === 'lang') { state.lang = arg; render(); return; }
+  if (act === 'chan') { state.chan = Number(arg); render(); return; }
+  if (act === 'pickPlan') { state.pickedPlan = arg; render(); }
+});
+
+document.addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.id === 'rng1' || el.id === 'rng2') {
+    if (el.id === 'rng1') { state.coffee = Number(el.value); if ($('c1Val')) $('c1Val').textContent = '$' + state.coffee; }
+    else { state.subs = Number(el.value); if ($('c2Val')) $('c2Val').textContent = '$' + state.subs; }
+    const m = Math.round(state.coffee * 4.3 + state.subs);
+    if ($('calcOut')) $('calcOut').innerHTML = L().cRes(m, m * 12);
+  }
+});
+
+document.addEventListener('submit', ev => {
+  ev.preventDefault();
+  if (ev.target.id === 'goPortalForm') {
+    const fd = new FormData(ev.target);
+    const name = String(fd.get('name') || '').trim();
+    const contact = String(fd.get('contact') || '').trim();
+    const msg = String(fd.get('msg') || '').trim();
+    if (!name || !contact) return;
+    const mLeak = Math.round(state.coffee * 4.3 + state.subs);
+    const qs = new URLSearchParams({
+      lang: state.lang,
+      name,
+      contact,
+      channel: L().chans[state.chan],
+      plan: state.pickedPlan || L().chans[state.chan],
+      leak: String(mLeak),
+      note: msg.slice(0, 200)
+    });
+    window.location.href = `${PORTAL_BASE}?${qs.toString()}`;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
