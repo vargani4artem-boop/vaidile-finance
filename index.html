@@ -1,417 +1,92 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vaidilė · Financial Clarity & Consulting</title>
-<meta name="description" content="Practical financial organization, cashflow trackers, self-paced text course, and 1-on-1 financial consulting by Vaidilė." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --ink:#102a30;
-  --muted:#47646b;
-  --accent:#0f6b5b;
-  --accent-hover:#0a5346;
-  --sky:#e4f3f9;
-  --sky-ink:#1c5677;
-  --line:#d8e6e8;
-  --paper:#ffffff;
-  --bg:#f5f9fa;
-  --radius:24px;
-  --shadow:0 8px 26px rgba(16,42,48,.06);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
-button,summary{cursor:pointer}
-button{border:0}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
-h1{font-size:clamp(27px,4.6vw,50px);font-weight:750}
-h2{font-size:clamp(21px,2.4vw,26px);font-weight:750}
-h3{font-size:17.5px;font-weight:750}
-p,small{color:var(--muted)}
-small{font-size:13px}
-a{color:inherit;text-decoration:none}
-
-.shell{width:min(100% - 32px, 1100px);margin:auto}
-.top{position:sticky;top:0;z-index:20;background:rgba(245,249,250,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{width:40px;height:40px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}
-.brand strong{display:block;font-size:15.8px;font-weight:800;line-height:1.15}
-.brand small{display:block;font-size:12px;color:var(--muted)}
-.top-right{display:flex;align-items:center;gap:12px}
-.nav-links{display:none;gap:18px;font-size:13.8px;font-weight:700;color:var(--muted)}
-.nav-links a:hover{color:var(--accent)}
-.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:#eaf1f3}
-.lang button{background:transparent;min-height:34px;padding:0 10px;font-size:12px;font-weight:750;border-radius:9px;color:var(--muted)}
-.lang .on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(16,42,48,.08)}
-
-main{padding:22px 0 64px}
-.stack{display:grid;gap:24px}
-.sub-stack{display:grid;gap:14px}
-
-.hero{
-  position:relative;overflow:hidden;padding:28px 22px;border-radius:28px;
-  background:linear-gradient(120deg,#e7f7f2 0%,#ddf1fa 68%,#cae7f2 100%);
-  border:1px solid #cce3e8;
-}
-.hero.with-art{padding-top:144px}
-.hero h1{max-width:670px;margin:12px 0 12px}
-.hero p{max-width:560px;font-size:15.2px;color:#31535b}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.hero-actions .primary{width:auto;min-width:220px}
-
-.emblem{
-  width:144px;aspect-ratio:1;position:absolute;right:24px;top:-16px;border-radius:50%;
-  background:radial-gradient(circle at 32% 28%,#ffffff,#bde5e4);
-  box-shadow:0 10px 26px rgba(15,107,91,.16),inset 0 0 0 7px rgba(255,255,255,.78);
-  display:grid;place-items:center;
-}
-.emblem-ring{
-  width:88px;height:88px;border-radius:50%;border:2px dashed rgba(15,107,91,.35);
-  display:grid;place-items:center;font-size:32px;font-weight:800;color:var(--accent);
-}
-
-.tag{display:inline-flex;align-items:center;gap:6px;width:fit-content;border-radius:999px;background:#e4f5ef;color:var(--accent);padding:5px 12px;font-size:12px;font-weight:750}
-.tag.sky{background:var(--sky);color:var(--sky-ink)}
-.hero .tag{background:rgba(255,255,255,.86)}
-
-.grid{display:grid;gap:12px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
-.card>*+*{margin-top:12px}
-.card.soft-mint{background:linear-gradient(140deg,#f2fbf8,#ffffff);border-color:#c6e4dc}
-
-.primary,.secondary{border-radius:14px;min-height:48px;padding:11px 18px;font-weight:700;transition:all .16s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
-.primary{background:var(--accent);color:#fff;width:100%}
-.primary:hover{background:var(--accent-hover)}
-.secondary{background:#eff6f6;border:1px solid var(--line);color:var(--ink)}
-.secondary:hover{background:#e3f0f0}
-
-/* Guides accordion */
-.article{border:1px solid var(--line);background:#fff;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
-.article summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:750;font-size:15.5px}
-.article summary::-webkit-details-marker{display:none}
-.article .plus{width:28px;height:28px;border-radius:9px;background:#e5f4ef;color:var(--accent);display:grid;place-items:center;flex:none;font-size:16px;font-weight:800}
-.article[open] .plus{background:var(--accent);color:#fff}
-.article-body{margin-top:12px;padding-top:12px;border-top:1px solid #ebf3f3;font-size:14.2px;color:var(--muted);display:grid;gap:8px}
-
-/* Calculator */
-.calc-res{padding:14px 16px;border-radius:16px;background:#e5f6ef;border:1px solid #c1e6d8;color:#144c3f;font-size:14.2px}
-.calc-res strong{font-size:20px;color:var(--accent)}
-
-/* Packages */
-.pkg{background:#fff;border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
-.pkg.feat{background:linear-gradient(145deg,#f1fbf8,#ffffff);border-color:#74b9a6}
-.pkg-price{font-size:19px;font-weight:800;color:var(--accent)}
-.pkg p{font-size:13.8px;flex:1}
-
-/* Contact */
-.chan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media(max-width:520px){.chan-grid{grid-template-columns:1fr}}
-.chan{border-radius:13px;padding:10px 12px;background:#f2f8f8;border:1px solid var(--line);font-size:13px;font-weight:700;text-align:center}
-.chan.on{background:#dff4ed;border-color:#5ba590;color:#0c4a3e}
-
-.form{display:grid;gap:11px}
-label.field{display:grid;gap:5px;font-weight:700;font-size:13.5px;color:var(--ink)}
-input.inp,textarea.inp{width:100%;border:1px solid #bbd0d4;border-radius:12px;background:#fff;padding:10px 13px;min-height:46px}
-textarea.inp{min-height:84px;resize:vertical}
-.form-two{display:grid;gap:10px}
-
-.disclaimer{font-size:12.4px;color:var(--muted);padding:12px 14px;background:#eef5f6;border-radius:14px;border:1px solid var(--line)}
-.foot{padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.foot a{color:var(--accent);font-weight:700}
-
-@media(min-width:760px){
-  .nav-links{display:flex}
-  main{padding-top:32px}
-  .hero{padding:40px 42px}
-  .hero.with-art{padding:46px 290px 46px 42px}
-  .emblem{width:204px;right:48px;top:50%;translate:0 -50%}
-  .emblem-ring{width:124px;height:124px;font-size:44px}
-  .columns{grid-template-columns:1fr 1fr;align-items:start}
-  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .form-two{grid-template-columns:1fr 1fr}
-}
-@media(min-width:1040px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vaidilė · Financial Clarity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;650;700&family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<style>:root{--paper:#fbfaf5;--white:#fffefa;--ink:#14372f;--muted:#46645c;--green:#11644f;--mint:#e3f2e9;--line:#d9e7df;--gold:#dbb56e;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:128px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}h1,h2,h3,p,figure,blockquote{margin:0}h1,h2{font-family:var(--serif);font-weight:650;letter-spacing:-.045em;line-height:.98;text-wrap:balance}h1{font-size:clamp(51px,7.5vw,96px)}h2{font-size:clamp(41px,5.5vw,69px)}h3{font-size:20px;line-height:1.2;letter-spacing:-.035em}p,small{color:var(--muted)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button,a,input,textarea,select,summary{-webkit-tap-highlight-color:transparent}button,summary,input[type=range]{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9b651f;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(100% - 36px,1160px);margin:auto}.top{position:sticky;top:0;z-index:5;background:#fbfaf5f5;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-block:8px}.brand{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:800;line-height:1.15}.mark{display:grid;place-items:center;flex:none;width:31px;height:31px;border-radius:50%;background:var(--green);color:white;font-size:18px}.brand small{display:block;font-size:10px;font-weight:650}.head nav{order:4;width:100%;display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);font-size:12px;font-weight:700}.head nav a{padding-block:8px 3px}.lang{display:flex;border-radius:99px;border:1px solid var(--line);padding:2px}.lang button{border:0;border-radius:50%;background:none;font-weight:750;font-size:11px;min-width:29px;min-height:36px;padding:0}.lang button[aria-pressed=true]{background:var(--mint)}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:7px;min-height:49px;padding:11px 17px;border:1px solid transparent;border-radius:10px;background:var(--green);color:white;font-weight:750;font-size:14px;line-height:1.25}.btn:hover{background:#084a3b}.btn.alt{background:transparent;border-color:#a9c2b8;color:var(--ink)}.btn.alt:hover{background:var(--mint)}.head .btn{min-height:42px;font-size:11px;padding:8px}.buttons{display:flex;flex-wrap:wrap;gap:9px}.buttons>*{flex:1 1 auto}.section{padding:57px 0}.hero{padding:48px 0 45px;background:radial-gradient(ellipse at 95% 25%,#d8eee5,transparent 60%)}.hero .copy,.stack{display:grid;gap:16px;align-content:start}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-weight:850}.hero p{font-size:17px;max-width:510px}.hero em{font-weight:600;color:#207b64}.layout,.grid{display:grid;gap:15px}.layout>* ,.grid>*{min-width:0}.lead{max-width:640px;margin-bottom:22px}.lead p{margin-top:12px}.card{padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--white)}.card>*+*{margin-top:10px}.card p{font-size:14px}.band{background:#edf5ef;border-block:1px solid var(--line)}.eyebrow,.num{width:fit-content;border-radius:100px;background:var(--mint);color:#185941;font-size:12px;font-weight:800;padding:5px 10px}.num{display:grid;place-items:center;width:33px;height:33px;padding:0}.featured{background:#e3f3e9;border:1px solid #70a990}.price{font-weight:850;font-size:24px;letter-spacing:-.045em}.program{display:flex;flex-direction:column;align-items:flex-start}.program p{flex:1}.program .btn{width:100%;margin-top:17px}.panel{background:#e5f4ec;border:1px solid #c4e3d4;padding:22px;border-radius:24px}.panel>*+*{margin-top:14px}.dash{align-self:center;background:#fffcf3;border-radius:24px;border:1px solid #d5e9de;box-shadow:0 24px 60px #134a3621;padding:20px;position:relative}.dash h3{margin-bottom:15px}.dash .cap{margin-bottom:6px}.dash .total{font-size:32px;font-weight:850;letter-spacing:-.055em}.dash .sum{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center}.dash strong{font-size:14px}.bar{display:flex;gap:4px;height:13px;border-radius:8px;overflow:hidden;margin:13px 0}.bar span:nth-child(1){flex:55;background:#217159}.bar span:nth-child(2){flex:25;background:#6db59e}.bar span:nth-child(3){flex:20;background:#dfba78}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#217159;margin-right:6px}.dot.mid{background:#6db59e}.dot.last{background:#dfba78}.rules{display:grid;gap:8px}.rules details{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:0 13px}.rules summary{padding:13px 0;font-size:15px;font-weight:750}.rules details p{font-size:14px;padding:0 0 14px}.range label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}.range input{width:100%;height:31px;accent-color:var(--green);margin:2px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stats div{padding:10px;border-radius:12px;background:#fdfff9;min-width:0}.stats strong{display:block;font-size:clamp(21px,6vw,33px);letter-spacing:-.04em}.stats small{display:block}.portrait{min-height:235px;background:radial-gradient(ellipse at 50% 90%,#9bcab9,transparent 55%),linear-gradient(135deg,#e6f4e9,#f6ebd1);border:1px solid #d7e5db;border-radius:180px 180px 24px 24px;display:grid;place-items:center;text-align:center;align-self:stretch;padding:24px}.portrait b{display:block;font-family:var(--serif);font-size:71px;font-weight:500;line-height:1}.portrait small{display:block;margin-top:9px}.form{display:grid;gap:11px}.field{display:grid;gap:5px;font-weight:720;font-size:14px}.field input,.field textarea,.field select{border:1px solid #a4bfb5;border-radius:9px;background:#fff;width:100%;min-height:46px;padding:9px 11px}.field textarea{resize:vertical;min-height:86px}.channels{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px;min-width:0}.channels legend{margin-bottom:7px;font-weight:750;font-size:14px}.chip{display:flex;gap:5px;align-items:center;min-height:44px;background:#fff;border:1px solid var(--line);padding:5px 9px;border-radius:11px;font-size:13px;font-weight:650;cursor:pointer}.chip input{accent-color:var(--green)}.chip:has(:checked){border-color:#35866c;background:#f6fff8}footer{border-top:1px solid var(--line);padding:23px 0 32px}footer a{text-decoration:underline;text-underline-offset:4px}.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:11px;font-size:14px}.note{font-size:12px;line-height:1.5}.accent{color:#845e25}.checkgrid{display:grid;gap:6px}.break{overflow-wrap:anywhere}.error{color:#8d3327;font-size:14px}.survey-choice{width:100%;text-align:left;color:var(--ink);cursor:pointer}.survey-choice:hover{border-color:#579882}.survey-choice p{margin-top:8px}.survey-choice .eyebrow{display:inline-block;margin-bottom:8px}.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.progress i{height:6px;background:#c5ddd2;border-radius:9px}.progress i.on{background:#217159}.survey{min-width:0}.needle{width:125px;height:125px;border-radius:50%;margin:4px auto 15px;background:repeating-conic-gradient(#639b8780 0 1deg,transparent 1deg 15deg);display:grid;place-items:center;border:1px solid #a2c0b4;position:relative}.needle:before{content:'';position:absolute;inset:9px;border-radius:50%;background:#f4fbf2}.needle:after{content:'';width:21%;height:73%;background:linear-gradient(#16795f 50%,#dbb56e 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(40deg)}.before{border-top:1px solid var(--line);padding-top:10px}
+@media(min-width:700px){html{scroll-padding-top:86px}.top .head{min-height:72px;flex-wrap:nowrap;gap:14px}.brand{font-size:16px}.brand small{font-size:11px}.head nav{order:0;width:auto;border:0;gap:17px}.head nav a{padding:8px 0}.head .btn{font-size:12px;padding:9px 13px}.layout{grid-template-columns:1fr 1fr;gap:30px;align-items:center}.layout.wide{grid-template-columns:1.2fr .8fr;gap:45px}.layout.start{align-items:start}.section{padding:72px 0}.hero{padding:75px 0}.hero .copy{gap:22px}.buttons>*{flex:0 1 auto}.grid.two,.checkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.panel,.dash{padding:25px}.portrait{min-height:310px}}
+@media(min-width:1050px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.section{padding:83px 0}.hero{padding:97px 0}.head nav{gap:26px}.dash{padding:29px}.hero .dash{margin-left:10px}.hero .btn{min-height:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.choice-title,.choice-desc{display:block}.choice-title{font-size:19px;line-height:1.25}.choice-desc{margin-top:5px;color:var(--muted);font-size:14px}.head a:hover,.footer a:hover{color:var(--green)}.stats strong{overflow-wrap:normal;white-space:nowrap}.panel.form{display:grid;gap:12px}.panel.form>*+*{margin-top:0}.survey .buttons{margin-top:14px}.portrait img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="shell topbar">
-    <a class="brand" href="#top">
-      <span class="logo" aria-hidden="true">V</span>
-      <span>
-        <strong id="bTitle">Vaidilė · Financial Clarity</strong>
-        <small id="bSub">Cashflow Organization · Course · 1-on-1</small>
-      </span>
-    </a>
-    <div class="top-right">
-      <div class="nav-links" id="navLinks"></div>
-      <div class="lang" id="langToggle" aria-label="Language"></div>
-    </div>
-  </div>
-</header>
-
-<main class="shell" id="app"></main>
-
+<header class="top"><div class="wrap head"><a class="brand" href="#top"><span class="mark" aria-hidden="true">✧</span><span>Vaidilė<small  data-en="Financial Clarity" data-ru="Порядок в финансах">Financial Clarity</small></span></a><nav><a href="#guides"  data-en="Guides &amp; calculator" data-ru="Гайды и расчёт">Guides &amp; calculator</a><a href="#programs"  data-en="Programs" data-ru="Программы">Programs</a><a href="#about"  data-en="About" data-ru="О Вайдиле">About</a></nav><div class="lang" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div><a href="#contact" class="btn" data-channel="call" data-en="Free 15-Min Call" data-ru="Звонок 15 мин">Free 15-Min Call</a></div></header><main id="top"><section class="hero"><div class="wrap layout wide"><div class="copy"><p class="kicker" data-en="Personal &amp; business cash flow · U.S. / Online" data-ru="Личные и бизнес-финансы · США / Онлайн">Personal &amp; business cash flow · U.S. / Online</p><h1  data-en="Know where every dollar goes. Breathe a little easier." data-ru="Знайте, куда уходит каждый доллар. Дышите спокойнее.">Know where every dollar goes. Breathe a little easier.</h1><p  data-en="Put your money in order with Vaidilė. See what you spend, make room for a cushion, and build a routine you can keep." data-ru="Наведите порядок в деньгах вместе с Вайдиле. Разберитесь в расходах, начните собирать подушку и выстройте привычки, которые сможете поддерживать.">Put your money in order with Vaidilė. See what you spend, make room for a cushion, and build a routine you can keep.</p><div class="buttons"><a href="#calculator" class="btn"  data-en="Calculate Hidden Leaks" data-ru="Посчитать незаметные траты">Calculate Hidden Leaks</a><a href="#contact" class="btn alt" data-channel="call" data-en="Book Free 15-Min Call" data-ru="Записаться на бесплатный звонок">Book Free 15-Min Call</a></div></div><div class="dash"><p class="kicker cap" data-en="Illustrative monthly budget" data-ru="Пример бюджета на месяц">Illustrative monthly budget</p><h3  data-en="3-Bucket Cashflow Preview" data-ru="Деньги в трёх корзинах">3-Bucket Cashflow Preview</h3><div class="total">$5,000</div><div class="bar" aria-hidden="true"><span></span><span></span><span></span></div><div class="sum"><span><i class="dot " aria-hidden="true"></i><span  data-en="Essentials" data-ru="Необходимое">Essentials</span></span><strong>$2,750</strong><span><i class="dot mid" aria-hidden="true"></i><span  data-en="Safety Cushion" data-ru="Подушка">Safety Cushion</span></span><strong>$1,250</strong><span><i class="dot last" aria-hidden="true"></i><span  data-en="Growth" data-ru="Рост">Growth</span></span><strong>$1,000</strong></div></div></div></section><section id="recognize" class="section "><div class="wrap"><div class="lead"><h2  data-en="Why higher income alone rarely brings peace of mind" data-ru="Почему больший доход сам по себе редко приносит спокойствие">Why higher income alone rarely brings peace of mind</h2><p  data-en="Start by seeing where your money goes. Then decide what you want it to do." data-ru="Сначала посмотрите, куда уходят деньги. Затем решите, на что хотите их направить.">Start by seeing where your money goes. Then decide what you want it to do.</p></div><div class="grid three"><article class="card"><h3  data-en="Little charges add up" data-ru="Мелкие траты накапливаются">Little charges add up</h3><p  data-en="Give recurring charges and everyday purchases a place in your monthly view." data-ru="Сведите регулярные списания и повседневные покупки в один обзор за месяц.">Give recurring charges and everyday purchases a place in your monthly view.</p></article><article class="card"><h3  data-en="The statement feels intimidating" data-ru="Выписку страшно открывать">The statement feels intimidating</h3><p  data-en="Start with one account and one week. Make a list before deciding what to change." data-ru="Начните с одного счёта и одной недели. Соберите список и затем решите, что поменять.">Start with one account and one week. Make a list before deciding what to change.</p></article><article class="card"><h3  data-en="Personal and business money mix" data-ru="Личные и рабочие деньги смешались">Personal and business money mix</h3><p  data-en="See what the business needs and what you can comfortably take home." data-ru="Отделите потребности бизнеса от суммы, которую спокойно можете забирать себе.">See what the business needs and what you can comfortably take home.</p></article></div></div></section><section id="guides" class="section band"><div class="wrap"><div class="lead"><h2  data-en="See what slips through" data-ru="Посмотрите, где утекают деньги">See what slips through</h2><p  data-en="Use the quick guides or run your own numbers." data-ru="Прочитайте короткие гайды или подставьте свои цифры.">Use the quick guides or run your own numbers.</p></div><div class="layout start"><div class="rules"><details><summary  data-en="How little purchases can reach $200–$400 a month" data-ru="Как мелкие покупки складываются в $200–$400 в месяц">How little purchases can reach $200–$400 a month</summary><p  data-en="For example, $45 a week in coffee, snacks, or quick buys plus $65 a month in subscriptions adds up to $260 a month. Track three ordinary days before choosing what to keep." data-ru="Например, $45 в неделю на кофе, перекусы и покупки плюс $65 в месяц на подписки дают $260 в месяц. Записывайте покупки три обычных дня, чтобы решить, какие оставить.">For example, $45 a week in coffee, snacks, or quick buys plus $65 a month in subscriptions adds up to $260 a month. Track three ordinary days before choosing what to keep.</p></details><details><summary  data-en="Give every dollar one of three jobs" data-ru="Дайте каждому доллару одну из трёх задач">Give every dollar one of three jobs</summary><p  data-en="Use Essentials for everyday obligations, Safety Cushion for surprises, and Growth for goals you want to fund over time. Size each bucket around your actual expenses." data-ru="Необходимое покрывает повседневные обязательства, Подушка помогает с неожиданными расходами, Рост финансирует будущие цели. Наполняйте корзины с учётом своих расходов.">Use Essentials for everyday obligations, Safety Cushion for surprises, and Growth for goals you want to fund over time. Size each bucket around your actual expenses.</p></details><details><summary  data-en="Open a bank statement without the spiral" data-ru="Как спокойно открыть банковскую выписку">Open a bank statement without the spiral</summary><p  data-en="Set a 10-minute timer. Open one account, look at the last seven days, and mark only repeat charges. Leave bigger decisions for your next review." data-ru="Поставьте таймер на 10 минут. Откройте один счёт, посмотрите последние семь дней и отметьте только повторяющиеся списания. Остальные решения оставьте на следующий просмотр.">Set a 10-minute timer. Open one account, look at the last seven days, and mark only repeat charges. Leave bigger decisions for your next review.</p></details></div><div class="panel" id="calculator"><h3  data-en="Hidden Leak Calculator" data-ru="Калькулятор незаметных трат">Hidden Leak Calculator</h3><div class="range"><label for="weekly"><span  data-en="Small purchases per week" data-ru="Мелкие траты в неделю">Small purchases per week</span><output id="weeklyOut" for="weekly">$45</output></label><input type="range" id="weekly" min="0" max="250" value="45"></div><div class="range"><label for="subs"><span  data-en="Forgotten subscriptions per month" data-ru="Забытые подписки в месяц">Forgotten subscriptions per month</span><output id="subsOut" for="subs">$65</output></label><input type="range" id="subs" min="0" max="300" value="65"></div><div class="stats" aria-live="polite"><div><strong id="month">$260</strong><small  data-en="per month" data-ru="в месяц">per month</small></div><div><strong id="year">$3,120</strong><small  data-en="per year" data-ru="в год">per year</small></div></div><p class="note" data-en="Estimate based on 52 weeks and 12 months." data-ru="Оценка на основе 52 недель и 12 месяцев.">Estimate based on 52 weeks and 12 months.</p><a href="#contact" class="btn" data-plan="free-tracker" data-en="Get Free 30-Day Tracker in Client Portal →" data-ru="Получить бесплатный трекер на 30 дней →">Get Free 30-Day Tracker in Client Portal →</a></div></div></div></section><section id="about" class="section "><div class="wrap"><div class="layout"><figure class="portrait"><div><b>V.</b><small  data-en="Portrait of Vaidilė" data-ru="Портрет Вайдиле">Portrait of Vaidilė</small></div></figure><div class="stack"><h2  data-en="Meet Vaidilė" data-ru="О Вайдиле">Meet Vaidilė</h2><p  data-en="Money can feel hard to face when accounts, purchases, and obligations are scattered. I help you put them in one place and decide what to do next, one step at a time." data-ru="Когда счета, покупки и обязательства разбросаны, за деньги трудно взяться. Я помогаю собрать их в одном месте и решить, что делать дальше, шаг за шагом.">Money can feel hard to face when accounts, purchases, and obligations are scattered. I help you put them in one place and decide what to do next, one step at a time.</p><p  data-en="Bring the numbers you have. We’ll work from there. For independent study, use short written lessons, templates, and check-ins at your own pace." data-ru="Начните с тех цифр, которые у вас уже есть. Для самостоятельной работы есть короткие текстовые уроки, шаблоны и задания в вашем темпе.">Bring the numbers you have. We’ll work from there. For independent study, use short written lessons, templates, and check-ins at your own pace.</p></div></div></div></section><section id="programs" class="section band"><div class="wrap"><div class="lead"><h2  data-en="Choose the support you want" data-ru="Выберите подходящую поддержку">Choose the support you want</h2></div><div class="grid four"><article class="card program "><span class="eyebrow" data-en="Start here" data-ru="Для начала">Start here</span><h3  data-en="Trackers &amp; Templates" data-ru="Трекеры и шаблоны">Trackers &amp; Templates</h3><strong class="price" data-en="$29–$79" data-ru="$29–$79">$29–$79</strong><p  data-en="Ready-to-use tools for expenses, income, and your safety cushion." data-ru="Готовые таблицы для расходов, доходов и финансовой подушки.">Ready-to-use tools for expenses, income, and your safety cushion.</p><a href="#contact" class="btn" data-plan="trackers" data-en="Choose trackers" data-ru="Выбрать трекеры">Choose trackers</a></article><article class="card program "><span class="eyebrow" data-en="Self-paced · Zero video" data-ru="Свой темп · Без видео">Self-paced · Zero video</span><h3  data-en="Written Text Course" data-ru="Текстовый курс">Written Text Course</h3><strong class="price" data-en="$290" data-ru="$290">$290</strong><p  data-en="Short written lessons and worksheets. Read, do one exercise, then move on when you’re ready." data-ru="Короткие текстовые уроки и рабочие листы. Читайте, выполняйте задания и двигайтесь в своём темпе.">Short written lessons and worksheets. Read, do one exercise, then move on when you’re ready.</p><a href="#contact" class="btn" data-plan="course" data-en="Choose the course" data-ru="Выбрать курс">Choose the course</a></article><article class="card program featured"><span class="eyebrow" data-en="Most Popular" data-ru="Самый популярный">Most Popular</span><h3  data-en="1-on-1 Financial Consulting" data-ru="Личная работа 1 на 1">1-on-1 Financial Consulting</h3><strong class="price" data-en="$2,000–$3,000" data-ru="$2,000–$3,000">$2,000–$3,000</strong><p  data-en="Spend 4–6 weeks with Vaidilė reviewing spending and setting up a routine. Special terms are available for the first pilot clients." data-ru="За 4–6 недель с Вайдиле разберите расходы и выстройте рабочие привычки. Для первых участников пилота действуют специальные условия.">Spend 4–6 weeks with Vaidilė reviewing spending and setting up a routine. Special terms are available for the first pilot clients.</p><a href="#contact" class="btn" data-plan="one-on-one" data-channel="call" data-en="Book a free intro call" data-ru="Запросить бесплатный звонок">Book a free intro call</a></article><article class="card program "><span class="eyebrow" data-en="Business / VIP" data-ru="Бизнес / VIP">Business / VIP</span><h3  data-en="Owner Cashflow + Life Support VIP" data-ru="Финансы владельца и личная поддержка">Owner Cashflow + Life Support VIP</h3><strong class="price" data-en="From $4,500" data-ru="От $4,500">From $4,500</strong><p  data-en="Separate business and personal cash flow. Get support with personal situations when they affect financial decisions." data-ru="Разделите деньги бизнеса и личные средства. При необходимости разберите личные ситуации, которые влияют на финансовые решения.">Separate business and personal cash flow. Get support with personal situations when they affect financial decisions.</p><a href="#contact" class="btn" data-plan="vip" data-en="Discuss VIP" data-ru="Обсудить VIP">Discuss VIP</a></article></div></div></section><section id="process" class="section "><div class="wrap"><div class="lead"><h2  data-en="How we’ll work together" data-ru="Как проходит работа">How we’ll work together</h2></div><div class="grid three"><article class="card"><span class="num">1</span><h3  data-en="Free 15-minute call" data-ru="Бесплатный звонок на 15 минут">Free 15-minute call</h3><p  data-en="Tell me what feels unclear and pick one area to start with." data-ru="Расскажите, где больше всего вопросов, и выберите, с чего начать.">Tell me what feels unclear and pick one area to start with.</p></article><article class="card"><span class="num">2</span><h3  data-en="72-hour spending snapshot" data-ru="Снимок трат за 72 часа">72-hour spending snapshot</h3><p  data-en="Log purchases for three ordinary days and review recurring payments." data-ru="Запишите покупки за три обычных дня и отметьте регулярные списания.">Log purchases for three ordinary days and review recurring payments.</p></article><article class="card"><span class="num">3</span><h3  data-en="Three buckets and a cushion" data-ru="Три корзины и подушка">Three buckets and a cushion</h3><p  data-en="Set aside essentials, choose a cushion target, and give your next goal a place." data-ru="Выделите деньги на необходимое, задайте цель для подушки и найдите место следующей цели.">Set aside essentials, choose a cushion target, and give your next goal a place.</p></article></div></div></section><section id="stories" class="section band"><div class="wrap"><div class="lead"><h2  data-en="What progress can look like" data-ru="Как могут выглядеть изменения">What progress can look like</h2><p  data-en="Illustrative examples." data-ru="Примеры возможных ситуаций.">Illustrative examples.</p></div><div class="grid three"><article class="card"><h3  data-en="Busy professional" data-ru="Занятый специалист">Busy professional</h3><p  data-en="“Once I saw the recurring charges together, it was easier to choose which subscriptions to keep.”" data-ru="«Когда я увидела все списания в одном месте, стало проще решить, какие подписки оставить».">“Once I saw the recurring charges together, it was easier to choose which subscriptions to keep.”</p></article><article class="card"><h3  data-en="Freelancer" data-ru="Фрилансер">Freelancer</h3><p  data-en="“I set one day to move money to my personal account. Now I can see what’s available for bills.”" data-ru="«Я выделил один день для перевода денег на личный счёт. Теперь вижу, что есть на оплату счетов».">“I set one day to move money to my personal account. Now I can see what’s available for bills.”</p></article><article class="card"><h3  data-en="Small business owner" data-ru="Владелец малого бизнеса">Small business owner</h3><p  data-en="“With separate accounts and a weekly review, I finally had a clear view of what the business could afford.”" data-ru="«Отдельные счета и еженедельный обзор помогли понять, какие расходы может позволить себе бизнес».">“With separate accounts and a weekly review, I finally had a clear view of what the business could afford.”</p></article></div><div class="lead" style="margin-top:34px"><h2  data-en="Questions before you start" data-ru="Вопросы перед началом">Questions before you start</h2></div><div class="rules"><details><summary  data-en="What happens on the first call?" data-ru="Что будет на первом звонке?">What happens on the first call?</summary><p  data-en="We’ll talk through where things feel messy and choose a practical next step. The call is free." data-ru="Обсудим, где нужен порядок, и выберем практический следующий шаг. Звонок бесплатный.">We’ll talk through where things feel messy and choose a practical next step. The call is free.</p></details><details><summary  data-en="Does the course have video?" data-ru="В курсе есть видео?">Does the course have video?</summary><p  data-en="The course is fully written and self-paced, with worksheets you can use as you read." data-ru="Курс полностью текстовый. Рабочие листы можно заполнять в своём темпе.">The course is fully written and self-paced, with worksheets you can use as you read.</p></details><details><summary  data-en="Do I need to share my bank login?" data-ru="Нужен ли доступ к моему банку?">Do I need to share my bank login?</summary><p  data-en="You can start with amounts you write down yourself. Keep your bank credentials private." data-ru="Для начала достаточно выписать суммы самостоятельно. Пароли от банка остаются у вас.">You can start with amounts you write down yourself. Keep your bank credentials private.</p></details><details><summary  data-en="Can I work on personal and business finances together?" data-ru="Можно ли разобрать личные и бизнес-финансы вместе?">Can I work on personal and business finances together?</summary><p  data-en="The Owner Cashflow + Life Support VIP program is designed for that situation." data-ru="Для этой ситуации подходит программа VIP для владельцев бизнеса.">The Owner Cashflow + Life Support VIP program is designed for that situation.</p></details></div></div></section><section id="contact" class="section "><div class="wrap"><div class="layout start"><div class="stack"><h2  data-en="Take the first step toward calmer finances" data-ru="Сделайте первый шаг к спокойствию в финансах">Take the first step toward calmer finances</h2><p  data-en="Choose how you’d like to hear from Vaidilė. Continue to your client portal for the 30-day tracker and written lessons." data-ru="Выберите удобный способ связи с Вайдиле. В личном кабинете вас ждут трекер на 30 дней и текстовые уроки.">Choose how you’d like to hear from Vaidilė. Continue to your client portal for the 30-day tracker and written lessons.</p></div><form class="panel form" id="contactForm"><fieldset class="channels"><legend  data-en="Preferred contact method" data-ru="Способ связи">Preferred contact method</legend><label class="chip"><input type="radio" name="channel" value="call" checked><span  data-en="Free 15-min Intro Call" data-ru="Вводный звонок 15 мин">Free 15-min Intro Call</span></label><label class="chip"><input type="radio" name="channel" value="whatsapp"><span  data-en="Message on WhatsApp" data-ru="Написать в WhatsApp">Message on WhatsApp</span></label><label class="chip"><input type="radio" name="channel" value="email"><span  data-en="Reply by Email" data-ru="Ответить по Email">Reply by Email</span></label></fieldset><label class="field"><span  data-en="Program" data-ru="Программа">Program</span><select name="plan" id="plan"><option value="" data-en="Help me choose" data-ru="Помогите выбрать">Help me choose</option><option value="free-tracker" data-en="Free 30-Day Tracker" data-ru="Бесплатный трекер на 30 дней">Free 30-Day Tracker</option><option value="trackers" data-en="Trackers &amp; Templates" data-ru="Трекеры и шаблоны">Trackers &amp; Templates</option><option value="course" data-en="Written Text Course" data-ru="Текстовый курс">Written Text Course</option><option value="one-on-one" data-en="1-on-1 Financial Consulting" data-ru="Личная работа 1 на 1">1-on-1 Financial Consulting</option><option value="vip" data-en="Owner Cashflow + Life Support VIP" data-ru="Финансы владельца и личная поддержка">Owner Cashflow + Life Support VIP</option></select></label><label class="field"><span  data-en="Name" data-ru="Имя">Name</span><input name="name" id="nameField" required maxlength="120" autocomplete="name"></label><label class="field"><span  data-en="Email or WhatsApp" data-ru="Email или WhatsApp">Email or WhatsApp</span><input name="contact" id="contactField" required maxlength="120"></label><label class="field"><span  data-en="Note (optional)" data-ru="Комментарий (необязательно)">Note (optional)</span><textarea name="note" maxlength="700"></textarea></label><p class="note" data-en="Your details and calculator estimate will go to the client portal." data-ru="Ваши контактные данные и расчёт будут переданы в личный кабинет.">Your details and calculator estimate will go to the client portal.</p><button class="btn" type="submit" data-en="Agree &amp; Open My Client Portal →" data-ru="Согласен — открыть личный кабинет →">Agree &amp; Open My Client Portal →</button></form></div></div></section></main><footer><div class="wrap"><p class="note" lang="en">Educational financial organization and personal/business cashflow planning. Does not constitute licensed investment, legal, or tax advice.</p><p class="note" data-en="" data-ru="Обучение организации финансов и планированию личных и деловых денежных потоков. Это не лицензированная инвестиционная, юридическая или налоговая консультация."></p><div class="footer"><strong>© Vaidilė · Financial Clarity</strong><a data-portal href="https://vargani4artem-boop.github.io/vaidile-portal/?lang=en" data-en="Already a client? Enter Client Portal →" data-ru="Уже учитесь? Войти в личный кабинет →">Already a client? Enter Client Portal →</a></div></div></footer>
 <script>
-const PORTAL_BASE = 'https://vargani4artem-boop.github.io/vaidile-portal/';
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const DATA = {
-  en: {
-    bTitle: 'Vaidilė · Financial Clarity',
-    bSub: 'Cashflow Organization · Course · 1-on-1',
-    nav: [['#guides', 'Guides & Tool'], ['#programs', 'Programs'], ['#contact', 'Contact Vaidilė']],
-    chip: 'Personal & Business Cashflow Consulting · Florida / Online',
-    h1: 'Bring calm, clear order to your money — step by step',
-    sub: 'Practical financial guides, simple trackers, a self-paced written course (zero long videos), and direct 1-on-1 guidance from Vaidilė so you finally feel in full control of every dollar.',
-    cta1: 'Calculate Hidden Leaks',
-    cta2: 'Contact Vaidilė Directly',
-    gH: '1. Practical Guides & Free Leak Check',
-    gSub: 'Plain-language education to help you see where money goes before changing a single thing.',
-    articles: [
-      { tag: 'Quick start · 2 min', t: 'Where $200–$400 silently leaks every single month', p1: 'Most people assume they simply need higher income. Yet logging every small purchase for just 72 hours (daily coffee, unused subscriptions, impulse buys) almost always uncovers $150–$400/month slipping out unnoticed.', p2: 'The first win isn’t harsh budgeting — it’s clean visibility. The moment you see the real numbers, calm control comes back.' },
-      { tag: 'Cashflow structure · 3 min', t: 'The 3-Bucket Rule: why earning more rarely removes stress', p1: 'When all money sits in one account, even strong earners feel anxious — it’s unclear what is safe to spend versus already committed.', p2: 'Separating inflows into Essentials, Safety Cushion, and Growth removes money guesswork within 30 days.' },
-      { tag: 'Support · 2 min', t: 'What to do when opening bank statements feels stressful', p1: 'Avoiding statements is the most common reaction to financial clutter. In the dark, stress feels five times heavier than reality.', p2: 'Start with 15 calm minutes and plain facts — or hop on a judgment-free 15-minute intro call with me and we will map it out together.' }
-    ],
-    cTag: 'Free Interactive Check',
-    cH: 'How much silently leaks out in a year?',
-    cSub: 'Slide the numbers to estimate what can go straight into your safety cushion.',
-    c1: 'Coffee, snacks & quick buys ($/week)',
-    c2: 'Rarely used subscriptions & apps ($/month)',
-    cRes: (m, y) => `That adds up to <strong>$${m.toLocaleString('en-US')}/month</strong> or <strong>$${y.toLocaleString('en-US')}/year</strong> — ready to fund your cushion.`,
-    cBtn: 'Get Free 30-Day Tracker in Client Portal →',
-    pH: '2. Programs & Self-Paced Help',
-    pSub: 'Start small with templates or a written course — or work directly with Vaidilė 1-on-1.',
-    pkgs: [
-      { tag: 'Starter', title: 'Trackers & Templates', price: '$29–$79', desc: 'Clean plug-and-play expense, income, and safety-cushion trackers you can start using today.', btn: 'Start with trackers' },
-      { tag: 'Self-paced · No video', title: 'Written Text Course', price: '$290', desc: 'Step-by-step text lessons with short written check-ins and worksheets — learn quietly at your own pace.', btn: 'Enroll in text course' },
-      { tag: 'Most popular', title: '1-on-1 Financial Consulting', price: '$2,000–$3,000', desc: '4–6 weeks working directly with Vaidilė: full cashflow audit, leak elimination, cushion & steady growth. Special pilot terms available.', btn: 'Book free intro call', feat: true },
-      { tag: 'Business / VIP', title: 'Owner Cashflow + Life Support', price: 'From $4,500', desc: 'Clean separation of business & personal money plus calm weekly numbers. Optional support for personal/relationship balance.', btn: 'Discuss VIP package' }
-    ],
-    dTag: 'Direct Access · Vaidilė',
-    dH: '3. Agree & Enter Your Client Portal — or Contact Me Directly',
-    dSub: 'Pick how you’d like to start. As soon as you submit, your personal portal opens with your 30-Day Expense Tracker, Lesson 1, and a direct message line to Vaidilė.',
-    chans: ['Free 15-min Intro Call', 'Message on WhatsApp', 'Reply by Email'],
-    nameLbl: 'Your name',
-    contLbl: 'Email, WhatsApp, or Phone',
-    contPh: 'name@example.com or +1 ...',
-    msgLbl: 'What would you like help with? (optional)',
-    msgPh: 'Example: organize monthly cashflow, try the text course, or book an intro call...',
-    goBtn: 'Agree & Open My Client Portal →',
-    disc: 'Educational financial organization and personal/business cashflow planning. Does not constitute licensed investment, legal, or tax advice.',
-    footLeft: '© Vaidilė · Financial Clarity & Consulting',
-    footRight: 'Already a client? Enter Client Portal →'
-  },
-
-  ru: {
-    bTitle: 'Вайдиле · Финансовый порядок',
-    bSub: 'Денежные потоки · Курс · Личная работа',
-    nav: [['#guides', 'Статьи и расчёт'], ['#programs', 'Программы'], ['#contact', 'Связаться']],
-    chip: 'Финансовое планирование и обучение · США / Онлайн',
-    h1: 'Наведите спокойный порядок в деньгах — шаг за шагом',
-    sub: 'Полезные материалы, понятные трекеры, заочный текстовый курс (без длинных видео) и возможность напрямую связаться с Вайдиле для личного разбора вашей ситуации.',
-    cta1: 'Посчитать скрытые утечки',
-    cta2: 'Связаться с Вайдиле напрямую',
-    gH: '1. Полезные статьи и бесплатный расчёт',
-    gSub: 'Простым языком — чтобы увидеть реальную картину денег ещё до начала работы.',
-    articles: [
-      { tag: 'Быстрый старт · 2 мин', t: 'Куда незаметно уходят $200–$400 каждый месяц', p1: 'Большинство людей уверены, что нужно просто больше зарабатывать. Но стоит 72 часа записать мелкие траты (кофе, забытые подписки, импульсы) — почти всегда находится $150–$400/мес скрытых утечек.', p2: 'Первая победа — не жёсткая экономия, а полная видимость каждой цифры. Как только картина ясна, возвращается спокойный контроль.' },
-      { tag: 'Система потоков · 3 мин', t: 'Правило 3 корзин: почему рост дохода не убирает тревогу', p1: 'Когда все деньги лежат в одном «общем котле», даже хороший доход вызывает напряжение — непонятно, что свободно, а что уже занято обязательствами.', p2: 'Разделение поступлений на Обязательства, Подушку безопасности и Рост снимает тревогу уже в первые 30 дней.' },
-      { tag: 'Поддержка · 2 мин', t: 'Что делать, если страшно открыть банковскую выписку', p1: 'Откладывать проверку счетов — самая частая реакция на финансовый хаос. В темноте стресс кажется в пять раз тяжелее реальности.', p2: 'Выделите 15 спокойных минут на факты без самокритики — или запишитесь на бесплатный 15-минутный звонок со мной, и мы спокойно разберём всё вместе.' }
-    ],
-    cTag: 'Бесплатный мини-расчёт',
-    cH: 'Сколько денег «утекает» за год?',
-    cSub: 'Подвигайте бегунки — сразу увидите, сколько можно вернуть в финансовую подушку.',
-    c1: 'Кофе, перекусы и спонтанные покупки ($/неделя)',
-    c2: 'Редко используемые подписки и сервисы ($/месяц)',
-    cRes: (m, y) => `Это <strong>$${m.toLocaleString('ru-RU')}/мес</strong> или <strong>$${y.toLocaleString('ru-RU')} за год</strong> — готовая основа вашей подушки.`,
-    cBtn: 'Забрать «Трекер на 30 дней» в личном кабинете →',
-    pH: '2. Программы помощи и обучения',
-    pSub: 'Начните самостоятельно с трекеров и текстового курса — или идите в личную работу с Вайдиле.',
-    pkgs: [
-      { tag: 'Старт', title: 'Трекеры и шаблоны', price: '$29–$79', desc: 'Готовые трекеры расходов, доходов и планировщик финансовой подушки для самостоятельного старта.', btn: 'Начать с трекеров' },
-      { tag: 'Заочно · Без видео', title: 'Текстовый курс', price: '$290', desc: 'Пошаговый заочный курс в текстовом формате с проверкой каждого задания и рабочими таблицами.', btn: 'Выбрать текстовый курс' },
-      { tag: 'Популярно', title: 'Личное сопровождение', price: '$2 000–$3 000', desc: '4–6 недель напрямую с Вайдиле: ревизия потоков, стоп-утечки, подушка и спокойный контроль. Спецусловия для первых клиентов.', btn: 'Записаться на встречу', feat: true },
-      { tag: 'Бизнес / VIP', title: 'Финансы владельца + личное', price: 'От $4 500', desc: 'Разделение личных и бизнес-денег, понятные еженедельные цифры. При необходимости — доп. помощь по личным ситуациям.', btn: 'Обсудить VIP-формат' }
-    ],
-    dTag: 'Прямая связь · Вайдиле',
-    dH: '3. Перейти в клиентский портал или связаться напрямую',
-    dSub: 'Выберите удобный формат: сразу после отправки откроется ваш личный кабинет с трекером расходов, Уроком 1 текстового курса и прямой связью с Вайдиле.',
-    chans: ['Бесплатная 15-мин встреча', 'Написать в WhatsApp', 'Ответить по Email'],
-    nameLbl: 'Ваше имя',
-    contLbl: 'Email, WhatsApp или телефон',
-    contPh: 'name@example.com или +1 ...',
-    msgLbl: 'С чем вам помочь? (необязательно)',
-    msgPh: 'Например: навести порядок в расходах, пройти текстовый курс или обсудить личную работу...',
-    goBtn: 'Согласен — открыть клиентский портал →',
-    disc: 'Образовательные материалы и планирование личных/бизнес денежных потоков. Не является лицензируемой налоговой, юридической или инвестиционной рекомендацией.',
-    footLeft: '© Вайдиле · Финансовое планирование и обучение',
-    footRight: 'Уже клиент? Войти в клиентский портал →'
-  }
-};
-
-const urlLang = new URLSearchParams(window.location.search).get('lang');
-const state = {
-  lang: urlLang === 'ru' ? 'ru' : 'en', // Defaults cleanly to EN for US market!
-  coffee: 45,
-  subs: 65,
-  chan: 0,
-  pickedPlan: ''
-};
-const L = () => DATA[state.lang];
-
-function render() {
-  const d = L();
-  document.documentElement.lang = state.lang;
-  $('bTitle').textContent = d.bTitle;
-  $('bSub').textContent = d.bSub;
-  $('navLinks').innerHTML = d.nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
-  $('langToggle').innerHTML = ['en', 'ru'].map(c => `<button class="${state.lang === c ? 'on' : ''}" data-act="lang:${c}">${c.toUpperCase()}</button>`).join('');
-
-  const m = Math.round(state.coffee * 4.3 + state.subs);
-  const y = m * 12;
-
-  $('app').innerHTML = `
-    <div class="stack" id="top">
-      <section class="hero with-art">
-        <div class="emblem" aria-hidden="true"><div class="emblem-ring">$</div></div>
-        <span class="tag">${d.chip}</span>
-        <h1>${d.h1}</h1>
-        <p>${d.sub}</p>
-        <div class="hero-actions">
-          <a class="primary" href="#guides">${d.cta1}</a>
-          <a class="secondary" href="#contact">${d.cta2}</a>
-        </div>
-      </section>
-
-      <section class="sub-stack" id="guides">
-        <div>
-          <h2>${d.gH}</h2>
-          <p style="margin-top:4px">${d.gSub}</p>
-        </div>
-        <div class="grid columns">
-          <div class="sub-stack">
-            ${d.articles.map((a, i) => `
-              <details class="article" ${i === 0 ? 'open' : ''}>
-                <summary>
-                  <span><span class="tag sky" style="margin-bottom:6px;display:inline-flex">${a.tag}</span><br>${a.t}</span>
-                  <span class="plus">+</span>
-                </summary>
-                <div class="article-body"><p>${a.p1}</p><p>${a.p2}</p></div>
-              </details>`).join('')}
-          </div>
-
-          <section class="card soft-mint">
-            <span class="tag">${d.cTag}</span>
-            <h3>${d.cH}</h3>
-            <p>${d.cSub}</p>
-            <label class="field">${d.c1}: <strong id="c1Val">$${state.coffee}</strong>
-              <input type="range" id="rng1" min="0" max="150" step="5" value="${state.coffee}">
-            </label>
-            <label class="field">${d.c2}: <strong id="c2Val">$${state.subs}</strong>
-              <input type="range" id="rng2" min="0" max="250" step="5" value="${state.subs}">
-            </label>
-            <div class="calc-res" id="calcOut">${d.cRes(m, y)}</div>
-            <a class="primary" href="#contact" data-act="pickPlan:30-Day Expense Tracker">${d.cBtn}</a>
-          </section>
-        </div>
-      </section>
-
-      <section class="sub-stack" id="programs">
-        <div>
-          <h2>${d.pH}</h2>
-          <p style="margin-top:4px">${d.pSub}</p>
-        </div>
-        <div class="grid four">
-          ${d.pkgs.map(p => `
-            <div class="pkg ${p.feat ? 'feat' : ''}">
-              <span class="tag ${p.feat ? '' : 'sky'}">${p.tag}</span>
-              <h3>${p.title}</h3>
-              <div class="pkg-price">${p.price}</div>
-              <p>${p.desc}</p>
-              <a class="${p.feat ? 'primary' : 'secondary'}" href="#contact" data-act="pickPlan:${esc(p.title)}">${p.btn}</a>
-            </div>`).join('')}
-        </div>
-      </section>
-
-      <section class="card" id="contact">
-        <span class="tag">${d.dTag}</span>
-        <h2>${d.dH}</h2>
-        <p>${d.dSub}</p>
-        <div class="chan-grid">
-          ${d.chans.map((c, i) => `<button type="button" class="chan ${state.chan === i ? 'on' : ''}" data-act="chan:${i}">${c}</button>`).join('')}
-        </div>
-        <form class="form" id="goPortalForm">
-          <div class="form-two">
-            <label class="field">${d.nameLbl}<input class="inp" name="name" required maxlength="80"></label>
-            <label class="field">${d.contLbl}<input class="inp" name="contact" required maxlength="120" placeholder="${d.contPh}"></label>
-          </div>
-          <label class="field">${d.msgLbl}
-            <textarea class="inp" name="msg" placeholder="${d.msgPh}">${esc(state.pickedPlan ? (state.lang === 'en' ? `Interested in: ${state.pickedPlan}` : `Интересует формат: ${state.pickedPlan}`) : '')}</textarea>
-          </label>
-          <button type="submit" class="primary">${d.goBtn}</button>
-        </form>
-      </section>
-
-      <div class="disclaimer">${d.disc}</div>
-
-      <footer class="foot">
-        <span>${d.footLeft}</span>
-        <a href="${PORTAL_BASE}?lang=${state.lang}">${d.footRight}</a>
-      </footer>
-    </div>`;
+const $=id=>document.getElementById(id);
+const qLang=new URLSearchParams(location.search).get('lang');let lang=(qLang==='en'||qLang==='ru')?qLang:document.documentElement.lang;
+const t=(en,ru)=>lang==='ru'?ru:en;
+function localize(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
+ document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
+ document.querySelectorAll('[data-portal]').forEach(el=>{
+  const url=new URL(el.href);
+  url.searchParams.set('lang',lang);
+  el.href=url;
+ });
+}
+document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',()=>{
+ lang=el.dataset.lang;
+ localize();
+ refresh();
+}));
+function normalizeContact(field){
+ const value=field.value.trim();
+ const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)||(/^\+?[\d ()-]+$/.test(value)&&value.replace(/\D/g,'').length>=7);
+ field.setCustomValidity(valid?'':t('Enter a valid email address or WhatsApp number.','Укажите корректный email или номер WhatsApp.'));
+ return field.reportValidity();
+}
+function portalURL(endpoint,data){
+ const url=new URL(endpoint);
+ url.search=new URLSearchParams({lang,...data});
+ return url;
 }
 
-document.addEventListener('click', ev => {
-  const b = ev.target.closest('[data-act]');
-  if (!b) return;
-  const parts = b.dataset.act.split(':');
-  const act = parts[0], arg = parts.slice(1).join(':');
-  if (act === 'lang') { state.lang = arg; render(); return; }
-  if (act === 'chan') { state.chan = Number(arg); render(); return; }
-  if (act === 'pickPlan') { state.pickedPlan = arg; render(); }
+function calculate(){
+ const weekly=Number($('weekly').value), subs=Number($('subs').value);
+ const year=weekly*52+subs*12;
+ const money=new Intl.NumberFormat(t('en-US','ru-RU'),{style:'currency',currency:'USD',maximumFractionDigits:0});
+ Object.entries({weeklyOut:weekly,subsOut:subs,month:year/12,year}).forEach(([id,amount])=>$(id).textContent=money.format(amount));
+ return Math.round(year/12);
+}
+function refresh(){
+ document.title=t('Vaidilė · Financial Clarity','Вайдиле · Порядок в финансах');
+ $('contactField').setCustomValidity('');
+ $('nameField').setCustomValidity('');
+ calculate();
+}
+['weekly','subs'].forEach(id=>$(id).addEventListener('input',calculate));
+document.querySelectorAll('[data-plan],[data-channel]').forEach(link=>link.addEventListener('click',()=>{
+ if(link.dataset.plan)$('plan').value=link.dataset.plan;
+ if(link.dataset.channel)$('contactForm').elements.channel.value=link.dataset.channel;
+}));
+[$('contactField'),$('nameField')].forEach(field=>field.addEventListener('input',()=>field.setCustomValidity('')));
+$('contactForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=new FormData(event.currentTarget);
+ const name=form.get('name').trim();
+ if(!name){
+  $('nameField').setCustomValidity(t('Enter your name.','Укажите имя.'));
+  $('nameField').reportValidity();
+  return;
+ }
+ if(!normalizeContact($('contactField')))return;
+ const selected=event.currentTarget.querySelector('input[name="channel"]:checked');
+ const channel=selected.labels[0].querySelector('span').textContent;
+ const program=form.get('plan');
+ const plan=program==='free-tracker'?'30-Day Expense Tracker':program?$('plan').selectedOptions[0].textContent:channel;
+ const details={name,contact:form.get('contact').trim(),channel,plan,leak:String(calculate()),note:form.get('note').trim()};
+ location.assign(portalURL('https://vargani4artem-boop.github.io/vaidile-portal/',details));
 });
+localize();
+refresh();
 
-document.addEventListener('input', ev => {
-  const el = ev.target;
-  if (el.id === 'rng1' || el.id === 'rng2') {
-    if (el.id === 'rng1') { state.coffee = Number(el.value); if ($('c1Val')) $('c1Val').textContent = '$' + state.coffee; }
-    else { state.subs = Number(el.value); if ($('c2Val')) $('c2Val').textContent = '$' + state.subs; }
-    const m = Math.round(state.coffee * 4.3 + state.subs);
-    if ($('calcOut')) $('calcOut').innerHTML = L().cRes(m, m * 12);
-  }
-});
-
-document.addEventListener('submit', ev => {
-  ev.preventDefault();
-  if (ev.target.id === 'goPortalForm') {
-    const fd = new FormData(ev.target);
-    const name = String(fd.get('name') || '').trim();
-    const contact = String(fd.get('contact') || '').trim();
-    const msg = String(fd.get('msg') || '').trim();
-    if (!name || !contact) return;
-    const mLeak = Math.round(state.coffee * 4.3 + state.subs);
-    const qs = new URLSearchParams({
-      lang: state.lang,
-      name,
-      contact,
-      channel: L().chans[state.chan],
-      plan: state.pickedPlan || L().chans[state.chan],
-      leak: String(mLeak),
-      note: msg.slice(0, 200)
-    });
-    window.location.href = `${PORTAL_BASE}?${qs.toString()}`;
-  }
-});
-
-render();
 </script>
 </body>
 </html>
